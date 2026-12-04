@@ -1,0 +1,185 @@
+Building configuration...
+
+Current configuration : 3923 bytes
+!
+! Last configuration change at 00:37:50 UTC Fri Dec 4 2026
+!
+version 16.9
+service timestamps debug datetime msec
+service timestamps log datetime msec
+platform qfp utilization monitor load 80
+no platform punt-keepalive disable-kernel-core
+platform console virtual
+!
+hostname CSR1kv
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+!
+!
+!
+!
+ip domain name example.netacad.com
+!
+!
+!
+login on-success log
+!
+!
+!
+!
+!
+!
+!
+subscriber templating
+! 
+! 
+! 
+! 
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+crypto pki trustpoint TP-self-signed-2170150068
+ enrollment selfsigned
+ subject-name cn=IOS-Self-Signed-Certificate-2170150068
+ revocation-check none
+ rsakeypair TP-self-signed-2170150068
+!
+!
+crypto pki certificate chain TP-self-signed-2170150068
+ certificate self-signed 01
+  30820330 30820218 A0030201 02020101 300D0609 2A864886 F70D0101 05050030 
+  31312F30 2D060355 04031326 494F532D 53656C66 2D536967 6E65642D 43657274 
+  69666963 6174652D 32313730 31353030 3638301E 170D3236 31323034 30303338 
+  30365A17 0D333030 31303130 30303030 305A3031 312F302D 06035504 03132649 
+  4F532D53 656C662D 5369676E 65642D43 65727469 66696361 74652D32 31373031 
+  35303036 38308201 22300D06 092A8648 86F70D01 01010500 0382010F 00308201 
+  0A028201 0100A4CC 0B440352 918FB5FF B1C5769F 3E89E299 CD699275 41580500 
+  122BCE9E 0BFCA5AF 2561E808 AE9EE9E5 39807122 69282989 24CDBEA4 832CC988 
+  E6E19CCC 61FBC1CC 01EA0E00 129FAAFE 33FA5B7F B5BF8F69 B309AE97 2B564BD2 
+  41DDE18C 9828DFAE 64EC4CB0 6DF3CDF5 B3F9B67F AC69905B 1FF199AE F97C1D31 
+  F7C9E8E5 2C11CD72 142E5F8D BE4DF281 EB9FAA1F F71465BB F6751DF7 44CE0DBA 
+  37648945 7AF863D7 32D0FC41 7B2DB0F7 C35950D0 B5E85597 7861D3E5 37C0BD46 
+  54E690E4 5A3640AC F21D565C 152FA2B6 3C3D4252 244A4FFA EF870193 4A4F8404 
+  36983D39 13EF8A0A CAC5F24D B663EA1D FF6D0D82 807A2D4A 79F12DA6 63B8D249 
+  55AB6945 86D30203 010001A3 53305130 0F060355 1D130101 FF040530 030101FF 
+  301F0603 551D2304 18301680 14766306 504CAFA3 E5F31462 B8523FC4 0900785F 
+  0D301D06 03551D0E 04160414 76630650 4CAFA3E5 F31462B8 523FC409 00785F0D 
+  300D0609 2A864886 F70D0101 05050003 82010100 75F92012 9DB60C60 1F7846BA 
+  58015569 D3B3506E 34FF8731 79A4F339 E2D82374 ABDEB5AD E560BD37 88F40E77 
+  3477B752 BD5D21BA AB78E51B FDBCF333 2A2CAF90 6413B638 654813C6 B6838A77 
+  47972DE2 B9CD2D83 58A37B7E 11745DFE 3C4779A6 B3C83C90 611E7A31 6BABD967 
+  7C41C57D E2CB6E6C 5813599A 1CA02082 424CB7A4 31ABA833 48B79AE9 DAD63DD5 
+  122D9B45 8CA2AE4A 6038DFA3 EA188E5F 24562C15 DE742A93 92BCB486 B305A392 
+  9DD6ACEE 6C698BCC FA4E8A8F 51164D0C 9BFFEF41 38892BE7 31438960 6F94428D 
+  F63AB2FC 3E3EF169 F01672F8 E1803483 D7F6CF46 D8BEE1D0 4B26BCA4 F51B7A7A 
+  ADAFF1E4 C73C53DF CFE2724A 01E9F905 38D807E1
+  	quit
+!
+!
+!
+!
+!
+!
+!
+!
+license udi pid CSR1000V sn 93MJS7BQ66G
+no license smart enable
+diagnostic bootup level minimal
+!
+spanning-tree extend system-id
+!
+netconf-yang
+!
+restconf
+!
+username cisco privilege 15 password 0 cisco123!
+!
+redundancy
+!
+!
+!
+!
+!
+!
+! 
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+! 
+! 
+!
+!
+interface GigabitEthernet1
+ description VBox
+ ip address dhcp
+ negotiation auto
+ no mop enabled
+ no mop sysid
+!
+ip forward-protocol nd
+no ip http server
+ip http authentication local
+ip http secure-server
+!
+!
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+banner motd ^C
+*                                           *
+**                                         **
+***                                       ***
+***  Cisco Networking Academy             ***
+***                                       ***
+***  This software is provided for        ***
+***   Educational Purposes                ***
+***    Only in Networking Academies       ***
+***                                       ***
+**                                         **
+*                                           *
+^C
+!
+line con 0
+ logging synchronous
+ stopbits 1
+line vty 0 4
+ login local
+ transport input ssh
+line vty 5 15
+ login local
+ transport input ssh
+!
+!
+!
+!
+!
+!
+end

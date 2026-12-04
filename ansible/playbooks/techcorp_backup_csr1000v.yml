@@ -1,0 +1,19 @@
+---
+- name: TechCorp - Respaldo automatizado de running-config (CSR1000v)
+  hosts: techcorp_routers
+  gather_facts: false
+
+  tasks:
+    - name: 1. Consultar running-config actual del router TechCorp
+      ios_command:
+        commands:
+          - show running-config
+      register: config
+
+    - name: 2. Guardar respaldo corporativo en techcorp_csr1000v/backups/
+      delegate_to: localhost
+      connection: local
+      copy:
+        content: "{{ config.stdout[0] }}"
+        dest: "../techcorp_csr1000v/backups/respaldo_{{ inventory_hostname }}.txt"
+        mode: "0640"
