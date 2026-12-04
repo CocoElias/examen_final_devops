@@ -1,0 +1,28 @@
+---
+- name: TechCorp - Configuracion y auditoria IPv6 en CSR1000v
+  hosts: techcorp_routers
+  gather_facts: false
+
+  tasks:
+    - name: 1. Aplicar direccionamiento IPv6 corporativo en GigabitEthernet1
+      ios_config:
+        parents:
+          - interface GigabitEthernet1
+        lines:
+          - description Enlace IPv6 Corporativo - TechCorp
+          - ipv6 address 2001:db8:acad:1::1/64
+          - ipv6 address fe80::1:1 link-local
+
+    - name: 2. Consultar estado de interfaces IPv6 (Post-check)
+      ios_command:
+        commands:
+          - show ipv6 interface brief
+      register: ipv6_output
+
+    - name: 3. Guardar reporte de auditoria IPv6 en techcorp_csr1000v/config_ipv6/
+      delegate_to: localhost
+      connection: local
+      copy:
+        content: "{{ ipv6_output.stdout[0] }}"
+        dest: "../techcorp_csr1000v/config_ipv6/ipv6_estado_{{ inventory_hostname }}.txt"
+        mode: "0640"
