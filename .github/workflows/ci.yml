@@ -39,3 +39,6 @@ jobs:
       - name: Build Docker image
         run: |
           docker build -t techcorp-netdevops:ci .
+      - name: Run and verify Docker container (CD validation)
+        run: |
+          docker run --rm techcorp-netdevops:ci pytest -v
