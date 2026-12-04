@@ -4,7 +4,13 @@
   gather_facts: false
 
   tasks:
-    - name: 1. Aplicar direccionamiento IPv6 corporativo en GigabitEthernet1
+    - name: 1. Consultar estado inicial IPv6 (Pre-check)
+      ios_command:
+        commands:
+          - show ipv6 interface brief
+      register: ipv6_precheck
+
+    - name: 2. Aplicar direccionamiento IPv6 corporativo en GigabitEthernet1
       ios_config:
         parents:
           - interface GigabitEthernet1
@@ -13,13 +19,21 @@
           - ipv6 address 2001:db8:acad:1::1/64
           - ipv6 address fe80::1:1 link-local
 
-    - name: 2. Consultar estado de interfaces IPv6 (Post-check)
+    - name: 3. Consultar estado final de interfaces IPv6 (Post-check)
       ios_command:
         commands:
           - show ipv6 interface brief
       register: ipv6_output
 
-    - name: 3. Guardar reporte de auditoria IPv6 en techcorp_csr1000v/config_ipv6/
+    - name: 4. Validar direccionamiento IPv6 esperado (Assert)
+      assert:
+        that:
+          - "'2001:DB8:ACAD:1::1' in ipv6_output.stdout[0]"
+          - "'FE80::1:1' in ipv6_output.stdout[0]"
+        fail_msg: "ERROR: Las direcciones IPv6 corporativas no estan activas en GigabitEthernet1"
+        success_msg: "OK: Direccionamiento IPv6 de TechCorp verificado correctamente en CSR1000v"
+
+    - name: 5. Guardar reporte de auditoria IPv6 en techcorp_csr1000v/config_ipv6/
       delegate_to: localhost
       connection: local
       copy:

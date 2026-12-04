@@ -32,10 +32,14 @@ jobs:
         run: |
           PYTHONPATH=. pytest -v
 
-      - name: Validate Ansible playbook syntax
+      - name: Validate Ansible playbooks syntax
         run: |
           ansible-playbook --syntax-check -i ansible/inventory/hosts.ini ansible/playbooks/linux_automation.yml
 
       - name: Build Docker image
         run: |
           docker build -t techcorp-netdevops:ci .
+
+      - name: Run and verify Docker container (CD validation)
+        run: |
+          docker run --rm techcorp-netdevops:ci pytest -v

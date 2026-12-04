@@ -8,9 +8,9 @@ RUN pip install --no-cache-dir --progress-bar off -r requirements.txt
 COPY src/ ./src/
 COPY tests/ ./tests/
 
-RUN useradd -m techcorp && chown -R techcorp:techcorp /app
+RUN useradd -m techcorp && mkdir -p /app/reports && chown -R techcorp:techcorp /app
 USER techcorp
 
 ENV PYTHONPATH=/app
 
-CMD ["pytest", "-v"]
+CMD ["python3", "src/cisco_apis/dnac_inventory.py"]
